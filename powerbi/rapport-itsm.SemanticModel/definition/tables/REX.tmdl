@@ -9,9 +9,13 @@ table REX
 		formatString: 0
 		lineageTag: def6f1fc-614e-4ed6-bdfc-34556bddfc2f
 
+	/// Durée moyenne de résolution, en minutes, des incidents P1 ayant un REX. Suit les filtres de période via Calendrier.
 	measure 'MTTR P1 (min)' = AVERAGE ( REX[duree_min] )
 		formatString: 0.0
+		displayFolder: Performance
 		lineageTag: 4dddff04-2a56-4c5b-a5a7-e5f80e65b27b
+
+		annotation CatalogueRecordId = recaDsWvvXYqEkL9m
 
 	column titre
 		dataType: string
@@ -46,11 +50,6 @@ table REX
 		summarizeBy: none
 		sourceColumn: redige_le
 
-		variation Variation
-			isDefault
-			relationship: c8c2bc90-e3b6-40c5-984c-48953a95455d
-			defaultHierarchy: LocalDateTable_f99aa607-9eb6-4a25-a945-aa07d3f268af.'Hiérarchie de dates'
-
 		annotation SummarizationSetBy = Automatic
 
 	column jour
@@ -59,11 +58,6 @@ table REX
 		lineageTag: 22b25d5a-9b9c-4095-8eb8-aa77eef481ab
 		summarizeBy: none
 		sourceColumn: jour
-
-		variation Variation
-			isDefault
-			relationship: 429cd03a-f612-4e6f-a38b-6f362c01dfe6
-			defaultHierarchy: LocalDateTable_71b47e3f-3857-4699-b896-e4e1fdf40553.'Hiérarchie de dates'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -76,14 +70,16 @@ table REX
 		summarizeBy: none
 		sourceColumn: semaine
 
-		variation Variation
-			isDefault
-			relationship: f185d9f1-f268-4a5d-9402-326cc230819c
-			defaultHierarchy: LocalDateTable_553d3ace-1e53-4f88-bcd9-7732816b4d28.'Hiérarchie de dates'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+	/// Numéro de l'incident (INC…) concerné par le REX.
+	column incident
+		dataType: string
+		lineageTag: 91f895a0-e55b-4f53-8464-d75890797f04
+		summarizeBy: none
+		sourceColumn: incident
 
 	partition REX = m
 		mode: import
@@ -91,12 +87,11 @@ table REX
 				let
 				    Lignes = Table.FromRecords(KPI[rex],
 				        {"incident", "titre", "duree_min", "statut", "redige_le"}, MissingField.UseNull),
-				    Typee = Table.TransformColumnTypes(Lignes, {{"duree_min", type number}, {"redige_le", type datetimezone}}),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"incident", type text}, {"duree_min", type number}, {"redige_le", type datetimezone}}),
 				    Jour = Table.AddColumn(Typee, "jour", each Date.From(DateTimeZone.ToLocal([redige_le])), type date),
-				    Semaine = Table.AddColumn(Jour, "semaine", each Date.StartOfWeek([jour], Day.Monday), type date),
-				    #"Colonnes supprimées" = Table.RemoveColumns(Semaine,{"incident"})
+				    Semaine = Table.AddColumn(Jour, "semaine", each Date.StartOfWeek([jour], Day.Monday), type date)
 				in
-				    #"Colonnes supprimées"
+				    Semaine
 
 	annotation PBI_NavigationStepName = Navigation
 

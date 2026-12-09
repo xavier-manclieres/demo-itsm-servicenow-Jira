@@ -46,6 +46,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 2
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "e19c5be8-05af-43a1-bd81-c6bddf23ce31",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 0
+          },
+          "nodeIndex": "Incidents",
+          "nodeLineageTag": "9e7327c8-eb74-465a-b7e3-fc3bdfaa62fb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1276.2340663498521,
+            "y": 0
+          },
+          "nodeIndex": "SLA",
+          "nodeLineageTag": "020f0dbc-1b46-46a0-9208-cc02593390d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",

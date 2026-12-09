@@ -1,6 +1,14 @@
 table Synthese
 	lineageTag: 3b5326a1-609b-4669-8517-4a36edb45407
 
+	/// Nombre d'incidents P1 résolus ayant un brouillon de REX (WF2 ne traite que les P1). Chaque incident n'est compté qu'une fois. Suit les filtres de date via Calendrier (date de rédaction du REX).
+	measure 'Incidents P1 résolus' = DISTINCTCOUNT ( REX[incident] )
+		formatString: 0
+		displayFolder: Performance
+		lineageTag: 1675e4ce-9e27-431b-a36d-4b5861e047d8
+
+		annotation CatalogueRecordId = recKwN2vDbXRrqhXc
+
 	column problemes_proposes
 		dataType: int64
 		formatString: 0

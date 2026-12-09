@@ -57,11 +57,6 @@ table Problemes
 		summarizeBy: none
 		sourceColumn: propose_le
 
-		variation Variation
-			isDefault
-			relationship: cfa0e220-b8eb-475b-b2f9-7efa764ce138
-			defaultHierarchy: LocalDateTable_6c9164f3-9518-4432-b70e-e2dcafb2b05a.'Hiérarchie de dates'
-
 		annotation SummarizationSetBy = Automatic
 
 	column jour
@@ -70,11 +65,6 @@ table Problemes
 		lineageTag: 0052aa65-3fe8-45ed-9036-cf7846332ec2
 		summarizeBy: none
 		sourceColumn: jour
-
-		variation Variation
-			isDefault
-			relationship: 32bf49f6-5234-432c-a4b6-28b7624a29be
-			defaultHierarchy: LocalDateTable_c857e4f3-88ec-47e7-afbc-b54e261d7370.'Hiérarchie de dates'
 
 		annotation SummarizationSetBy = Automatic
 
