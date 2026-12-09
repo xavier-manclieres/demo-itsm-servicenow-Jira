@@ -1,0 +1,118 @@
+/// Un incident par ligne, ServiceNow et Jira (source : IncidentsSource / WF6).
+table Incidents
+	lineageTag: 9e7327c8-eb74-465a-b7e3-fc3bdfaa62fb
+
+	column outil
+		dataType: string
+		lineageTag: 6dac6d4c-6e69-4f2e-88e7-0b8c6aa2c8a0
+		sourceColumn: outil
+
+	column id
+		dataType: string
+		isHidden
+		lineageTag: 915c9297-f448-4912-b2be-976304758656
+		sourceColumn: id
+
+	column numero
+		dataType: string
+		lineageTag: 159ffeb4-e99a-450d-be57-194d0440a03e
+		sourceColumn: numero
+
+	column titre
+		dataType: string
+		lineageTag: 3c2b6e7e-38ae-498d-9b72-91c716334d29
+		sourceColumn: titre
+
+	column priorite
+		dataType: int64
+		isHidden
+		lineageTag: 5121a161-ddd8-4873-a9b0-e3ee7d169aba
+		summarizeBy: none
+		sourceColumn: priorite
+
+	column Priorité
+		dataType: string
+		lineageTag: 10b76aa6-8550-4871-8a74-cd8307d9f342
+		sourceColumn: Priorité
+		sortByColumn: priorite
+
+	column etat
+		dataType: string
+		lineageTag: b376d821-71cc-4724-a324-b6e796edb484
+		sourceColumn: etat
+
+	column ouvert
+		dataType: boolean
+		lineageTag: 437ea470-9672-42e2-b024-29b08730a205
+		sourceColumn: ouvert
+
+	column categorie
+		dataType: string
+		lineageTag: 84a1ad25-9ac6-476f-b20f-2c94fbd8487b
+		sourceColumn: categorie
+
+	column ci
+		dataType: string
+		lineageTag: 80d93462-8c59-4c25-b9d3-9e667a11c552
+		sourceColumn: ci
+
+	column groupe
+		dataType: string
+		lineageTag: b0e03cac-14bb-4ea1-b9b7-ab1b4734891d
+		sourceColumn: groupe
+
+	column assigne
+		dataType: string
+		lineageTag: 6005ae90-ddf8-4839-a9ce-3529e0136a34
+		sourceColumn: assigne
+
+	column ouvert_le
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: ec2af9fe-6ba9-40cd-8d7f-878abb5998bb
+		sourceColumn: ouvert_local
+
+	column resolu_le
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: ff5b4a9d-28b5-4e5d-8d07-0f46ff13b41f
+		sourceColumn: resolu_local
+
+	column jour_ouverture
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0eaf397e-f1ae-48b8-8e33-b273b45f1b7a
+		sourceColumn: jour_ouverture
+
+	column jour_resolution
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 31937c89-4ba9-4a99-aa6e-ee9b901a551d
+		sourceColumn: jour_resolution
+
+	column reouvertures
+		dataType: int64
+		lineageTag: 5925f26b-e2fb-46e4-a041-b1b61dd0cbef
+		summarizeBy: sum
+		sourceColumn: reouvertures
+
+	column probleme
+		dataType: string
+		lineageTag: 775536ff-2c87-4822-b2a5-e99f681fd128
+		sourceColumn: probleme
+
+	partition Incidents = m
+		mode: import
+		source =
+				let
+				    Lignes = Table.FromRecords(IncidentsSource[incidents],
+				        {"outil", "id", "numero", "titre", "priorite", "etat", "ouvert", "categorie", "ci", "groupe", "assigne", "ouvert_le", "resolu_le", "reouvertures", "probleme"}, MissingField.UseNull),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"priorite", Int64.Type}, {"ouvert", type logical}, {"reouvertures", Int64.Type}, {"ouvert_le", type datetimezone}, {"resolu_le", type datetimezone}, {"outil", type text}, {"id", type text}, {"numero", type text}, {"titre", type text}, {"etat", type text}, {"categorie", type text}, {"ci", type text}, {"groupe", type text}, {"assigne", type text}, {"probleme", type text}}),
+				    Ouverture = Table.AddColumn(Typee, "ouvert_local", each DateTimeZone.RemoveZone(DateTimeZone.ToLocal([ouvert_le])), type datetime),
+				    Resolution = Table.AddColumn(Ouverture, "resolu_local", each if [resolu_le] = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToLocal([resolu_le])), type datetime),
+				    JourOuv = Table.AddColumn(Resolution, "jour_ouverture", each Date.From([ouvert_local]), type date),
+				    JourRes = Table.AddColumn(JourOuv, "jour_resolution", each if [resolu_local] = null then null else Date.From([resolu_local]), type date),
+				    Prio = Table.AddColumn(JourRes, "Priorité", each "P" & Text.From([priorite]), type text)
+				in
+				    Prio
+

@@ -1,0 +1,82 @@
+/// Table de dates (du 1er janvier de la première année de données à la fin de l'année suivante), reliée aux Incidents, aux Problèmes et aux REX.
+table Calendrier
+	lineageTag: e19c5be8-05af-43a1-bd81-c6bddf23ce31
+	dataCategory: Time
+
+	column Date
+		isUnique
+		formatString: dd/mm/yyyy
+		lineageTag: b106161c-a76b-4c7f-ad81-d6c2fdfa27a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Année
+		formatString: 0
+		lineageTag: 76f0f8e5-2bb3-49d8-9025-39890a3a2e59
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+	column 'N° mois'
+		isHidden
+		lineageTag: d4255781-df8c-487b-bc93-a4ca00145549
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° mois]
+
+	column Mois
+		lineageTag: 52e97a4d-57ec-400b-b02a-ee5220478726
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: 'N° mois'
+
+	column Année-mois
+		lineageTag: a66f5474-7b0b-4ae1-a26d-54db5171071b
+		isNameInferred
+		sourceColumn: [Année-mois]
+
+	column Trimestre
+		lineageTag: 1fff54cc-fca5-42d1-87aa-a81fbcb0e63b
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+	column 'N° jour semaine'
+		isHidden
+		lineageTag: 28ca786d-13a4-441d-a564-83bc2464e91d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° jour semaine]
+
+	column 'Jour semaine'
+		lineageTag: f583fe69-123e-46e9-aac4-46c8f2fdb46d
+		isNameInferred
+		sourceColumn: [Jour semaine]
+		sortByColumn: 'N° jour semaine'
+
+	column 'Semaine ISO'
+		lineageTag: c7778ae3-0d8d-4f98-9ee3-b2336ab70632
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semaine ISO]
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+				VAR _min = MINX ( { MIN ( REX[jour] ), MIN ( Problemes[jour] ), MIN ( Incidents[jour_ouverture] ) }, [Value] )
+				VAR _max = MAXX ( { MAX ( REX[jour] ), MAX ( Problemes[jour] ), MAX ( Incidents[jour_ouverture] ) }, [Value] )
+				VAR _debut = DATE ( YEAR ( _min ), 1, 1 )
+				VAR _fin = DATE ( YEAR ( _max ) + 1, 12, 31 )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( _debut, _fin ),
+				        "Année", YEAR ( [Date] ),
+				        "N° mois", MONTH ( [Date] ),
+				        "Mois", FORMAT ( [Date], "mmmm" ),
+				        "Année-mois", FORMAT ( [Date], "yyyy-mm" ),
+				        "Trimestre", "T" & QUARTER ( [Date] ),
+				        "N° jour semaine", WEEKDAY ( [Date], 2 ),
+				        "Jour semaine", FORMAT ( [Date], "dddd" ),
+				        "Semaine ISO", WEEKNUM ( [Date], 21 )
+				    )
+

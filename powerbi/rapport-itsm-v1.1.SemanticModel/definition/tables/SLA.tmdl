@@ -1,0 +1,72 @@
+/// Un SLA de résolution par ligne, ServiceNow (task_sla) et Jira (Time to resolution).
+table SLA
+	lineageTag: 020f0dbc-1b46-46a0-9208-cc02593390d3
+
+	column outil
+		dataType: string
+		isHidden
+		lineageTag: 5048f67f-8934-4c81-9a03-f7f9ab1d027f
+		sourceColumn: outil
+
+	column incident_id
+		dataType: string
+		isHidden
+		lineageTag: c227b728-bfa3-43cc-92bc-2aa2958362df
+		sourceColumn: incident_id
+
+	column numero
+		dataType: string
+		lineageTag: b8680b12-4b52-4356-8d21-175b9ff55803
+		sourceColumn: numero
+
+	column sla
+		dataType: string
+		lineageTag: 1103f438-8b4b-44c5-8e97-85efefabe950
+		sourceColumn: sla
+
+	column depasse
+		dataType: boolean
+		lineageTag: 641bf8fc-7492-4311-b229-7befa41958a2
+		sourceColumn: depasse
+
+	column pourcentage
+		dataType: double
+		formatString: 0.0
+		lineageTag: ad15ad7f-4138-4180-8b21-202ba0146b58
+		summarizeBy: none
+		sourceColumn: pourcentage
+
+	column echeance
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e6ba7b83-359f-4059-9e7a-ce6a0857d507
+		sourceColumn: echeance
+
+	column debut
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 313020c3-4423-4b95-9bdb-772da31b3199
+		sourceColumn: debut
+
+	column fin
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e1701fa7-e4c5-443b-a028-2aeeb86d2f61
+		sourceColumn: fin
+
+	column en_cours
+		dataType: boolean
+		lineageTag: a6a1f23c-70aa-4d54-b68c-65b5ff4cb99f
+		sourceColumn: en_cours
+
+	partition SLA = m
+		mode: import
+		source =
+				let
+				    Lignes = Table.FromRecords(IncidentsSource[sla],
+				        {"outil", "incident_id", "numero", "sla", "depasse", "pourcentage", "echeance", "debut", "fin", "en_cours"}, MissingField.UseNull),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"depasse", type logical}, {"en_cours", type logical}, {"pourcentage", type number}, {"echeance", type datetimezone}, {"debut", type datetimezone}, {"fin", type datetimezone}, {"outil", type text}, {"incident_id", type text}, {"numero", type text}, {"sla", type text}}),
+				    Local = Table.TransformColumns(Typee, {{"echeance", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToLocal(_)), type datetime}, {"debut", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToLocal(_)), type datetime}, {"fin", each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToLocal(_)), type datetime}})
+				in
+				    Local
+

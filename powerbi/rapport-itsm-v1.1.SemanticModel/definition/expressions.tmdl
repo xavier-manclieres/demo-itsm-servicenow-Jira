@@ -1,0 +1,23 @@
+expression KPI =
+		let
+		       // Construction : fichier d'exemple du dépôt (données fictives)
+		       Source = Json.Document(File.Contents("E:\_Projet.CLAUDE\Projets-GIT\demo-itsm-servicenow-Jira\powerbi\exemple-kpi.json"))
+		       // Données réelles : Json.Document(Web.Contents("https://<votre-n8n>/webhook/kpi"))
+		   in
+		       Source
+	lineageTag: 30dd1cc7-6d36-4d47-8f61-8da6cca5483c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Record
+
+/// Incidents et SLA ServiceNow + Jira au format WF6. Construction : fichier d'exemple fictif du dépôt ; démo en direct : webhook WF6.
+expression IncidentsSource =
+		let
+		    // Construction : données fictives du dépôt (même format que WF6)
+		    Source = Json.Document(File.Contents("E:\_Projet.CLAUDE\Projets-GIT\demo-itsm-servicenow-Jira\powerbi\exemple-incidents.json"))
+		    // Données réelles : Json.Document(Web.Contents("https://vps.m0nassistant.help/webhook/pbi-incidents"))
+		in
+		    Source
+	lineageTag: 3775d75a-90dd-40a3-8913-1080270dbaa6
+

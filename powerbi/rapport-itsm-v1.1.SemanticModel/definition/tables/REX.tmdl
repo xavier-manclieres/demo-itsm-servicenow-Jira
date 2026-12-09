@@ -1,0 +1,99 @@
+table REX
+	lineageTag: 32cfc967-f08c-4ff9-9822-8d62166c8f7a
+
+	measure 'REX publiés' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "Publié" )
+		formatString: 0
+		lineageTag: 27957bd6-4141-4616-a1cc-9a4be538f654
+
+	measure 'REX à relire' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "À relire" )
+		formatString: 0
+		lineageTag: def6f1fc-614e-4ed6-bdfc-34556bddfc2f
+
+	/// Durée moyenne de résolution, en minutes, des incidents P1 ayant un REX. Suit les filtres de période via Calendrier.
+	measure 'MTTR P1 (min)' = AVERAGE ( REX[duree_min] )
+		formatString: 0.0
+		displayFolder: Performance
+		lineageTag: 4dddff04-2a56-4c5b-a5a7-e5f80e65b27b
+
+		annotation AirtableRecordId = recaDsWvvXYqEkL9m
+
+	column titre
+		dataType: string
+		lineageTag: 60e9b970-50aa-4b26-b490-759843dc3c98
+		summarizeBy: none
+		sourceColumn: titre
+
+		annotation SummarizationSetBy = Automatic
+
+	column duree_min
+		dataType: double
+		lineageTag: bc3d201c-2258-4e2a-86f5-ba55adf30971
+		summarizeBy: sum
+		sourceColumn: duree_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column statut
+		dataType: string
+		lineageTag: 57fea562-67f9-4eab-822c-ff37f0b68e73
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column redige_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c5643b9-a889-4742-b56b-b17cae509f64
+		summarizeBy: none
+		sourceColumn: redige_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22b25d5a-9b9c-4095-8eb8-aa77eef481ab
+		summarizeBy: none
+		sourceColumn: jour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column semaine
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a83922fd-0201-453c-8d40-b21b878fa159
+		summarizeBy: none
+		sourceColumn: semaine
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Numéro de l'incident (INC…) concerné par le REX.
+	column incident
+		dataType: string
+		lineageTag: 91f895a0-e55b-4f53-8464-d75890797f04
+		summarizeBy: none
+		sourceColumn: incident
+
+	partition REX = m
+		mode: import
+		source =
+				let
+				    Lignes = Table.FromRecords(KPI[rex],
+				        {"incident", "titre", "duree_min", "statut", "redige_le"}, MissingField.UseNull),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"incident", type text}, {"duree_min", type number}, {"redige_le", type datetimezone}}),
+				    Jour = Table.AddColumn(Typee, "jour", each Date.From(DateTimeZone.ToLocal([redige_le])), type date),
+				    Semaine = Table.AddColumn(Jour, "semaine", each Date.StartOfWeek([jour], Day.Monday), type date)
+				in
+				    Semaine
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
