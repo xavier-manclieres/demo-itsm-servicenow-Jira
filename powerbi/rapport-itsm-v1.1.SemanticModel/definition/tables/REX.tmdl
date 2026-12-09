@@ -15,7 +15,7 @@ table REX
 		displayFolder: Performance
 		lineageTag: 4dddff04-2a56-4c5b-a5a7-e5f80e65b27b
 
-		annotation AirtableRecordId = recaDsWvvXYqEkL9m
+		annotation CatalogueRecordId = recaDsWvvXYqEkL9m
 
 	column titre
 		dataType: string

@@ -7,7 +7,7 @@ table Synthese
 		displayFolder: Performance
 		lineageTag: 1675e4ce-9e27-431b-a36d-4b5861e047d8
 
-		annotation AirtableRecordId = recKwN2vDbXRrqhXc
+		annotation CatalogueRecordId = recKwN2vDbXRrqhXc
 
 	column problemes_proposes
 		dataType: int64
