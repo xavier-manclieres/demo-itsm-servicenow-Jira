@@ -2,6 +2,38 @@
 table SLA
 	lineageTag: 020f0dbc-1b46-46a0-9208-cc02593390d3
 
+	/// Nombre de SLA dont l'échéance n'a pas été dépassée.
+	measure 'SLA respectés' = CALCULATE ( COUNTROWS ( SLA ), SLA[depasse] = FALSE () )
+		formatString: #,0
+		displayFolder: SDM
+		lineageTag: 2e03f879-7556-4a8a-aeef-c68f50cd00ab
+
+		annotation CatalogueRecordId = recHPyXgLvOUaSlfw
+
+	/// Cible contractuelle de respect des SLA (95 %), affichée uniquement sur les mois où il existe des SLA mesurés.
+	measure 'Cible SLA' = IF ( NOT ISBLANK ( [SLA mesurés] ), 0.95 )
+		formatString: 0 %
+		displayFolder: SDM
+		lineageTag: 010d3b77-6c5c-411c-8a00-f0b3145d297b
+
+		annotation CatalogueRecordId = recPXz3xm2p07mHHB
+
+	/// Nombre de lignes de SLA rattachées aux incidents de la période (par date d'ouverture de l'incident). Sert de base au taux et à la cible.
+	measure 'SLA mesurés' = COUNTROWS ( SLA )
+		formatString: #,0
+		displayFolder: SDM
+		lineageTag: 6bcfdc0a-f91d-422e-afc0-7c5712044bb4
+
+		annotation CatalogueRecordId = recZOWH3vo3RXvnh7
+
+	/// Part des SLA respectés parmi les SLA mesurés de la période.
+	measure 'Taux de respect SLA' = DIVIDE ( [SLA respectés], [SLA mesurés] )
+		formatString: 0.0 %
+		displayFolder: SDM
+		lineageTag: 541ae6c2-5b3a-4c61-9641-47deb0714dd7
+
+		annotation CatalogueRecordId = reclovmtQScDxXMUR
+
 	column outil
 		dataType: string
 		isHidden
