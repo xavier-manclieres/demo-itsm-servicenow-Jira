@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["KPI","Synthese","Problemes","REX"]
+annotation PBI_QueryOrder = ["KPI","Synthese","Problemes","REX","Incidents","SLA","IncidentsSource"]
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 

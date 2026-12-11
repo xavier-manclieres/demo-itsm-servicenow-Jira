@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9b96606c2d50a2c2e938",
   "position": {
     "x": 0,
-    "y": 234.718826405868,
+    "y": 113.70314842578711,
     "z": 1,
-    "height": 629.04645476772623,
-    "width": 960.7823960880196,
+    "height": 690.85457271364317,
+    "width": 1351.4842578710643,
     "tabOrder": 1
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Problemes"
                     }
                   },
-                  "Property": "statut"
+                  "Property": "outil"
                 }
               },
-              "queryRef": "Problemes.statut",
-              "nativeQueryRef": "Nombre de statut"
+              "queryRef": "Problemes.outil",
+              "nativeQueryRef": "outil"
             }
           ]
         },
@@ -118,20 +118,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "65906ea2a25566404a09",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Problemes"
-              }
-            },
-            "Property": "statut"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "0d7ffa163aad6ec154f7",
         "field": {
           "Aggregation": {
@@ -160,6 +146,20 @@
               }
             },
             "Property": "ci"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "41550c8c3de81581630e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Problemes"
+              }
+            },
+            "Property": "outil"
           }
         },
         "type": "Categorical"

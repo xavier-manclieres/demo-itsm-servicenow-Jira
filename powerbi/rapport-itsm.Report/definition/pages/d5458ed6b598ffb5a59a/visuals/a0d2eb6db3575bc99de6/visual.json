@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a0d2eb6db3575bc99de6",
   "position": {
-    "x": 959.21760391198052,
-    "y": 245.67237163814181,
+    "x": 1351.4842578710643,
+    "y": 246.11694152923536,
     "z": 2,
-    "height": 618.09290953545235,
-    "width": 960.7823960880196,
+    "height": 617.45127436281859,
+    "width": 568.51574212893547,
     "tabOrder": 2
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "REX"
                     }
                   },
-                  "Property": "statut"
+                  "Property": "outil"
                 }
               },
-              "queryRef": "REX.statut",
-              "nativeQueryRef": "statut"
+              "queryRef": "REX.outil",
+              "nativeQueryRef": "outil"
             }
           ]
         },
@@ -121,6 +121,19 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'REX publiés par semaine, Jira et ServiceNow'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -161,7 +174,7 @@
         "type": "Advanced"
       },
       {
-        "name": "8f3b2b055f108e180a36",
+        "name": "968e8d94a29ca964e8d3",
         "field": {
           "Column": {
             "Expression": {
@@ -169,7 +182,7 @@
                 "Entity": "REX"
               }
             },
-            "Property": "statut"
+            "Property": "outil"
           }
         },
         "type": "Categorical"

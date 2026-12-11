@@ -70,3 +70,7 @@ table SLA
 				in
 				    Local
 
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

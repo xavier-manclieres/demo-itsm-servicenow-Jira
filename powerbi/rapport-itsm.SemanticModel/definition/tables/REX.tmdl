@@ -1,16 +1,16 @@
 table REX
 	lineageTag: 32cfc967-f08c-4ff9-9822-8d62166c8f7a
 
-	measure 'REX publiés' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "Publié" )
+	measure 'REX publiés' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "Publié" ) + 0
 		formatString: 0
 		lineageTag: 27957bd6-4141-4616-a1cc-9a4be538f654
 
-	measure 'REX à relire' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "À relire" )
+	measure 'REX à relire' = CALCULATE ( COUNTROWS ( REX ), REX[statut] = "À relire" ) + 0
 		formatString: 0
 		lineageTag: def6f1fc-614e-4ed6-bdfc-34556bddfc2f
 
 	/// Durée moyenne de résolution, en minutes, des incidents P1 ayant un REX. Suit les filtres de période via Calendrier.
-	measure 'MTTR P1 (min)' = AVERAGE ( REX[duree_min] )
+	measure 'MTTR P1 (min)' = AVERAGE ( REX[Durée (min)] )
 		formatString: 0.0
 		displayFolder: Performance
 		lineageTag: 4dddff04-2a56-4c5b-a5a7-e5f80e65b27b
@@ -25,11 +25,12 @@ table REX
 
 		annotation SummarizationSetBy = Automatic
 
-	column duree_min
+	column 'Durée (min)'
 		dataType: double
+		formatString: 0
 		lineageTag: bc3d201c-2258-4e2a-86f5-ba55adf30971
 		summarizeBy: sum
-		sourceColumn: duree_min
+		sourceColumn: Durée (min)
 
 		annotation SummarizationSetBy = Automatic
 
@@ -81,6 +82,14 @@ table REX
 		summarizeBy: none
 		sourceColumn: incident
 
+	column outil
+		dataType: string
+		lineageTag: 731c9baa-8755-4434-8c90-d5c462aaf36f
+		summarizeBy: none
+		sourceColumn: outil
+
+		annotation SummarizationSetBy = Automatic
+
 	partition REX = m
 		mode: import
 		source =
@@ -89,9 +98,17 @@ table REX
 				        {"incident", "titre", "duree_min", "statut", "redige_le"}, MissingField.UseNull),
 				    Typee = Table.TransformColumnTypes(Lignes, {{"incident", type text}, {"duree_min", type number}, {"redige_le", type datetimezone}}),
 				    Jour = Table.AddColumn(Typee, "jour", each Date.From(DateTimeZone.ToLocal([redige_le])), type date),
+				    Semaine = let
+				    Lignes = Table.FromRecords(KPI[rex],
+				        {"outil", "incident", "titre", "duree_min", "statut", "redige_le"}, MissingField.UseNull),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"outil", type text}, {"incident", type text}, {"duree_min", type number}, {"redige_le", type datetimezone}}),
+				    Jour = Table.AddColumn(Typee, "jour", each Date.From(DateTimeZone.ToLocal([redige_le])), type date),
 				    Semaine = Table.AddColumn(Jour, "semaine", each Date.StartOfWeek([jour], Day.Monday), type date)
 				in
-				    Semaine
+				    Semaine,
+				    #"Colonnes renommées" = Table.RenameColumns(Semaine,{{"duree_min", "Durée (min)"}})
+				in
+				    #"Colonnes renommées"
 
 	annotation PBI_NavigationStepName = Navigation
 

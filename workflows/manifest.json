@@ -1,0 +1,29 @@
+{
+  "description": "Correspondance identifiant n8n → fichier d'export dans le dépôt. Utilisé par scripts/exporter-workflows.js.",
+  "filtre": "Démo ITSM",
+  "workflows": {
+    "EKoAGqfNg3bYa7wQ": "servicenow/workflows/servicenow-wf0-jeu-de-donnees.json",
+    "umsRIPn3EVWDXNQW": "servicenow/workflows/servicenow-wf0d-chargement-exemple-incidents.json",
+    "Ogn7PzMAOhlQR8U6": "servicenow/workflows/servicenow-wf1-incidents-recurrents.json",
+    "8FSJp3eVKhRSxv8Z": "servicenow/workflows/servicenow-wf1b-creation-probleme.json",
+    "6y9riLZm6tmElSaK": "servicenow/workflows/servicenow-wf2-brouillon-rex.json",
+    "0uHPfWZ2XNYcgxZn": "servicenow/workflows/servicenow-wf2b-publication-rex.json",
+
+    "AoBL189H4oN4VkQl": "jira/workflows/jira-wf0-jeu-de-donnees.json",
+    "bcYSr10LGEf2iAAj": "jira/workflows/jira-wf0b-incident-p1.json",
+    "w9cCItcapRj8qmMx": "jira/workflows/jira-wf0e-chargement-exemple-incidents.json",
+    "z1K8SP3dJywvl4t2": "jira/workflows/jira-wf1-incidents-recurrents.json",
+    "y9z8Lu93DKIFn0QB": "jira/workflows/jira-wf1b-creation-probleme.json",
+    "BWU9TtR3gETRqpdF": "jira/workflows/jira-wf2-brouillon-rex.json",
+    "Dc3PryVPlEu6PTSO": "jira/workflows/jira-wf2b-publication-rex.json",
+
+    "m6DI0OOxGP55cjFg": "workflows/wf0c-inventaire.json",
+    "N94sbuuSgCjoeuNr": "workflows/wf0z-appel-api.json",
+    "TfPkufWnIN51hgVZ": "workflows/remise-a-zero.json",
+    "aKGIhRGaAU8qEavf": "workflows/wf3-indicateurs.json",
+    "HXg3OXfdnrvnlvtd": "workflows/wf4-release-pbix.json",
+    "af1lsi378P2Li0f8": "workflows/wf5-chat-visuels-powerbi.json",
+    "hePkxUWS7aHOKUXL": "workflows/wf6-incidents-sla.json",
+    "MxL8tJixQjTufJJB": "workflows/wf7-demande-branche-pbip.json"
+  }
+}

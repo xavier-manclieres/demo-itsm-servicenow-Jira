@@ -70,6 +70,12 @@ table Problemes
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column outil
+		dataType: string
+		lineageTag: 394324eb-8659-413d-ab64-bc7ef33bfcf1
+		summarizeBy: none
+		sourceColumn: outil
+
 	partition Problemes = m
 		mode: import
 		source =
@@ -77,7 +83,13 @@ table Problemes
 				    Lignes = Table.FromRecords(KPI[problemes],
 				        {"signature", "ci", "nb_incidents", "statut", "probleme", "propose_le"}, MissingField.UseNull),
 				    Typee = Table.TransformColumnTypes(Lignes, {{"nb_incidents", Int64.Type}, {"propose_le", type datetimezone}}),
+				    Jour = let
+				    Lignes = Table.FromRecords(KPI[problemes],
+				        {"outil", "signature", "ci", "nb_incidents", "statut", "probleme", "propose_le"}, MissingField.UseNull),
+				    Typee = Table.TransformColumnTypes(Lignes, {{"outil", type text}, {"nb_incidents", Int64.Type}, {"propose_le", type datetimezone}}),
 				    Jour = Table.AddColumn(Typee, "jour", each Date.From(DateTimeZone.ToLocal([propose_le])), type date)
+				in
+				    Jour
 				in
 				    Jour
 

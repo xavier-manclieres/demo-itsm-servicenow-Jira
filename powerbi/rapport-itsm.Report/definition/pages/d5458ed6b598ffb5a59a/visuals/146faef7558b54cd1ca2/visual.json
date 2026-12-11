@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "146faef7558b54cd1ca2",
   "position": {
     "x": 0,
-    "y": 863.76528117359419,
+    "y": 804.55772113943021,
     "z": 3,
-    "height": 215.94132029339855,
-    "width": 960.7823960880196,
+    "height": 274.90254872563719,
+    "width": 961.43928035982,
     "tabOrder": 3
   },
   "visual": {
@@ -15,6 +15,34 @@
       "queryState": {
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REX"
+                    }
+                  },
+                  "Property": "outil"
+                }
+              },
+              "queryRef": "REX.outil",
+              "nativeQueryRef": "outil"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REX"
+                    }
+                  },
+                  "Property": "incident"
+                }
+              },
+              "queryRef": "REX.incident",
+              "nativeQueryRef": "incident"
+            },
             {
               "field": {
                 "Column": {
@@ -37,39 +65,30 @@
                       "Entity": "REX"
                     }
                   },
-                  "Property": "redige_le"
-                }
-              },
-              "queryRef": "REX.redige_le",
-              "nativeQueryRef": "redige_le"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "REX"
-                    }
-                  },
-                  "Property": "duree_min"
-                }
-              },
-              "queryRef": "Sum(REX.duree_min)",
-              "nativeQueryRef": "duree_min"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "REX"
-                    }
-                  },
                   "Property": "statut"
                 }
               },
               "queryRef": "REX.statut",
               "nativeQueryRef": "statut"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "REX"
+                        }
+                      },
+                      "Property": "Durée (min)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(REX.duree_min)",
+              "nativeQueryRef": "Somme de Durée (min)"
             }
           ]
         }
@@ -84,13 +103,28 @@
                     "Entity": "REX"
                   }
                 },
-                "Property": "redige_le"
+                "Property": "titre"
               }
             },
             "direction": "Ascending"
           }
         ]
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -106,7 +140,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'File de relecture'"
+                  "Value": "'REX publiés'"
                 }
               }
             }
@@ -118,34 +152,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "e7e3669b0cc2ee28429a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "titre"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c627d850eb170cbbab8d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "redige_le"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "fa3070dd44637f59f922",
         "field": {
@@ -159,40 +165,16 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
+        "objects": {
+          "general": [
             {
-              "Name": "r",
-              "Entity": "REX",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "r"
-                          }
-                        },
-                        "Property": "statut"
-                      }
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
                     }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'À relire'"
-                        }
-                      }
-                    ]
-                  ]
+                  }
                 }
               }
             }
@@ -200,7 +182,7 @@
         }
       },
       {
-        "name": "a8c7b8226ed080ce80da",
+        "name": "6af2077b8603f0d03442",
         "field": {
           "Column": {
             "Expression": {
@@ -208,7 +190,54 @@
                 "Entity": "REX"
               }
             },
-            "Property": "duree_min"
+            "Property": "titre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ad2580565f5092b114bc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "REX"
+              }
+            },
+            "Property": "outil"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ccfd55c82b5936b88535",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "REX"
+              }
+            },
+            "Property": "incident"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dfb1d279ddb7abaa1a18",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "REX"
+                  }
+                },
+                "Property": "Durée (min)"
+              }
+            },
+            "Function": 0
           }
         },
         "type": "Advanced"

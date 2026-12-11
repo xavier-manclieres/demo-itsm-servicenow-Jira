@@ -82,13 +82,23 @@ table Incidents
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: 0eaf397e-f1ae-48b8-8e33-b273b45f1b7a
+		summarizeBy: none
 		sourceColumn: jour_ouverture
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column jour_resolution
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: 31937c89-4ba9-4a99-aa6e-ee9b901a551d
+		summarizeBy: none
 		sourceColumn: jour_resolution
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column reouvertures
 		dataType: int64
@@ -100,6 +110,24 @@ table Incidents
 		dataType: string
 		lineageTag: 775536ff-2c87-4822-b2a5-e99f681fd128
 		sourceColumn: probleme
+
+	column 'ouvert_le 2'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50a870de-0970-4028-b5da-ea75a292b970
+		summarizeBy: none
+		sourceColumn: ouvert_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'resolu_le 2'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fbab4bca-0c22-43c4-b3fd-d024f0eddcec
+		summarizeBy: none
+		sourceColumn: resolu_le
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Incidents = m
 		mode: import
@@ -115,4 +143,8 @@ table Incidents
 				    Prio = Table.AddColumn(JourRes, "Priorité", each "P" & Text.From([priorite]), type text)
 				in
 				    Prio
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 
