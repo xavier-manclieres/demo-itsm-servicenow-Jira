@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 804.55772113943021,
-    "z": 3,
+    "z": 3000,
     "height": 274.90254872563719,
     "width": 961.43928035982,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -180,67 +180,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "6af2077b8603f0d03442",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "titre"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ad2580565f5092b114bc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "outil"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ccfd55c82b5936b88535",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "incident"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "dfb1d279ddb7abaa1a18",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "REX"
-                  }
-                },
-                "Property": "Durée (min)"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
