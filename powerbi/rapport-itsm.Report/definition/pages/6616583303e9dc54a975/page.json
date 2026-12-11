@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6616583303e9dc54a975",
+  "displayName": "Évolution mensuelle du taux de respect des SLA vs cible de…",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

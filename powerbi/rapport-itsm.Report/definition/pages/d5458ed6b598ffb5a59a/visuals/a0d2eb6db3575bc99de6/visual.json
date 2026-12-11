@@ -4,10 +4,10 @@
   "position": {
     "x": 1351.4842578710643,
     "y": 246.11694152923536,
-    "z": 2,
+    "z": 2000,
     "height": 617.45127436281859,
     "width": 568.51574212893547,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "columnChart",
@@ -137,56 +137,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "83af87736336801aef5a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "semaine"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a2f832a0e2312875297e",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "REX"
-                  }
-                },
-                "Property": "titre"
-              }
-            },
-            "Function": 5
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "968e8d94a29ca964e8d3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "REX"
-              }
-            },
-            "Property": "outil"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
