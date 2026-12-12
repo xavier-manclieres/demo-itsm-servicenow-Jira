@@ -2,6 +2,22 @@
 table Incidents
 	lineageTag: 9e7327c8-eb74-465a-b7e3-fc3bdfaa62fb
 
+	/// Nombre d'incidents actuellement ouverts (non résolus).
+	measure 'Tickets ouverts' = CALCULATE ( COUNTROWS ( Incidents ), Incidents[ouvert] = TRUE () )
+		formatString: #,0
+		displayFolder: Incident Manager
+		lineageTag: 84d38652-4dfb-457b-9ca7-f78bd9dfda79
+
+		annotation CatalogueRecordId = recWpWK25RXJa8Heh
+
+	/// Âge moyen, en heures, entre l'ouverture et maintenant (NOW()) des tickets encore ouverts.
+	measure 'Âge moyen des tickets ouverts (h)' = AVERAGEX ( FILTER ( Incidents, Incidents[ouvert] = TRUE () ), DATEDIFF ( Incidents[ouvert_le], NOW (), MINUTE ) / 60 )
+		formatString: 0.0
+		displayFolder: Incident Manager
+		lineageTag: 8f442359-5f0f-4fa8-b7e7-7c4e237120a3
+
+		annotation CatalogueRecordId = recxzZozHlS44yDyL
+
 	column outil
 		dataType: string
 		lineageTag: 6dac6d4c-6e69-4f2e-88e7-0b8c6aa2c8a0
